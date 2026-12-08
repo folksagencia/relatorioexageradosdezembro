@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .hero .logo{width:100%;max-width:400px;margin:0 auto}
 .h1{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:min(40px,7cqi);line-height:.95}
 .hero>div{container-type:inline-size}
-.h1 span{display:block;font-stretch:125%;font-size:min(84px,10.8cqi);color:var(--lj);line-height:.85;margin-top:4px}
+.h1 span{display:block;font-stretch:125%;font-size:min(84px,9.4cqi);color:var(--lj);line-height:.85;margin-top:4px}
 .periodo{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:9px 16px 9px 12px;border-radius:99px;border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.08);font-weight:800;font-size:13px;color:var(--verde)}
 .periodo i{width:10px;height:10px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
 .lead{margin-top:20px;font-size:18px;color:#d6d6d6;max-width:520px}
@@ -83,23 +83,23 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .laranja .kicker{color:#000}
 .laranja .titulo{color:#000}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.kpi{background:#000;color:#fff;border-radius:22px;padding:20px 18px 18px}
+.kpi{container-type:inline-size;background:#000;color:#fff;border-radius:22px;padding:20px 18px 18px}
 .kpi .lb{font-size:13px;font-weight:700;color:#bbb}
-.kpi .v{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:clamp(36px,4.4vw,54px);line-height:.9;margin-top:10px;color:var(--lj);white-space:nowrap}
+.kpi .v{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:min(54px,12cqi);line-height:.9;margin-top:10px;color:var(--lj);white-space:nowrap}
 .kpi .d{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:#000;background:var(--verde);padding:3px 9px;border-radius:99px;white-space:nowrap}
 .kpi .d.neutro{background:#2a2a2a;color:#ddd}
 .kpi .n{font-size:13px;color:#aaa;margin-top:8px;line-height:1.35}
 .sub2{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;font-size:20px;margin-top:40px;display:flex;align-items:center;gap:10px}
 .sub2 svg{width:22px;height:22px}
 .fb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
-.fb>div{border:2px solid #000;border-radius:18px;padding:14px 14px 12px}
+.fb>div{container-type:inline-size;border:2px solid #000;border-radius:18px;padding:14px 14px 12px}
 .fb .lb{font-size:13px;font-weight:700}
-.fb .v{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:118%;font-size:30px;line-height:1;margin-top:6px;white-space:nowrap}
+.fb .v{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:118%;font-size:min(30px,12cqi);line-height:1;margin-top:6px;white-space:nowrap}
 .fb .d{font-size:13px;font-weight:800;margin-top:6px;white-space:nowrap}
 .lcab{display:flex;justify-content:space-between;align-items:center;gap:20px}.logo-p{width:clamp(90px,14vw,150px);flex:none}.ki::before{display:none}.ki svg{width:18px;height:18px}
 .nota{font-size:13px;margin-top:18px;font-weight:600;opacity:.75;max-width:760px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.kpi .v{font-size:32px}}
+
 </style>
 <section class="laranja">
  <div class="w">
@@ -259,8 +259,8 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 
 <style>
 .prox{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
-.prox div{background:#0f0f0f;border:1.5px solid #222;border-radius:18px;padding:16px}
-.prox time{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:28px;color:var(--lj);line-height:1;white-space:nowrap}
+.prox div{container-type:inline-size;background:#0f0f0f;border:1.5px solid #222;border-radius:18px;padding:16px}
+.prox time{font-family:"Archivo",system-ui,sans-serif;font-weight:900;font-stretch:125%;font-size:min(28px,12cqi);color:var(--lj);line-height:1;white-space:nowrap}
 .prox p{font-size:15px;margin-top:8px;line-height:1.35}
 .prox small{display:block;font-size:13px;color:var(--cinza);margin-top:4px}
 @media(max-width:900px){.prox{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -308,6 +308,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 {
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  const alvos='.h1 span,.kpi .v,.fb .v,.prox time,.leitura b';
+  const caber=()=>document.querySelectorAll(alvos).forEach(e=>{e.style.fontSize='';e.style.display='block';e.style.overflow='hidden';
+    let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth>e.clientWidth+1&&f>12&&n<60){f-=1;n++;e.style.fontSize=f+'px'}});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(caber);
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(caber,120)});caber();
   const b=document.getElementById('copiar');
   b.addEventListener('click',async()=>{
     try{await navigator.clipboard.writeText('https://exageradosburguer.vercel.app/');b.textContent='Link copiado!'}
